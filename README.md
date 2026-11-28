@@ -3,11 +3,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ColbemLLC/stoatchat/stargazers"><img src="https://img.shields.io/github/stars/ColbemLLC/stoatchat?style=flat-square" alt="Stars" /></a>
-  <a href="https://github.com/ColbemLLC/stoatchat/network/members"><img src="https://img.shields.io/github/forks/ColbemLLC/stoatchat?style=flat-square" alt="Forks" /></a>
-  <a href="https://github.com/ColbemLLC/stoatchat/pulls"><img src="https://img.shields.io/github/issues-pr/ColbemLLC/stoatchat?style=flat-square" alt="Pull Requests" /></a>
-  <a href="https://github.com/ColbemLLC/stoatchat/issues"><img src="https://img.shields.io/github/issues/ColbemLLC/stoatchat?style=flat-square" alt="Issues" /></a>
-  <a href="https://github.com/ColbemLLC/stoatchat/blob/main/LICENSE"><img src="https://img.shields.io/github/license/ColbemLLC/stoatchat?style=flat-square" alt="License" /></a>
+  <a href="https://github.com/ColbemLLC/formations/stargazers"><img src="https://img.shields.io/github/stars/ColbemLLC/formations?style=flat-square" alt="Stars" /></a>
+  <a href="https://github.com/ColbemLLC/formations/network/members"><img src="https://img.shields.io/github/forks/ColbemLLC/formations?style=flat-square" alt="Forks" /></a>
+  <a href="https://github.com/ColbemLLC/formations/pulls"><img src="https://img.shields.io/github/issues-pr/ColbemLLC/formations?style=flat-square" alt="Pull Requests" /></a>
+  <a href="https://github.com/ColbemLLC/formations/issues"><img src="https://img.shields.io/github/issues/ColbemLLC/formations?style=flat-square" alt="Issues" /></a>
+  <a href="https://github.com/ColbemLLC/formations/blob/main/LICENSE"><img src="https://img.shields.io/github/license/ColbemLLC/formations?style=flat-square" alt="License" /></a>
 </p>
 
 <p align="center">
@@ -75,7 +75,7 @@ The development environment uses these ports:
 Clone and build:
 
 ```bash
-git clone https://github.com/ColbemLLC/stoatchat colbem-backend
+git clone https://github.com/ColbemLLC/formations colbem-backend
 cd colbem-backend
 mise install
 mise build
@@ -191,7 +191,7 @@ Tag and push a new release:
 just release
 ```
 
-Then create a changelog on [GitHub releases](https://github.com/ColbemLLC/stoatchat/releases/new).
+Then create a changelog on [GitHub releases](https://github.com/ColbemLLC/formations/releases/new).
 
 ## Testing
 
@@ -210,4 +210,4 @@ TEST_DB=MONGODB cargo nextest run
 
 ## License
 
-Licensed under the [GNU Affero General Public License v3.0](https://github.com/ColbemLLC/stoatchat/blob/main/LICENSE). Individual crates may supply their own licenses.
+Licensed under the [GNU Affero General Public License v3.0](https://github.com/ColbemLLC/formations/blob/main/LICENSE). Individual crates may supply their own licenses.
