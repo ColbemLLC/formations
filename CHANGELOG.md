@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased]
+
+### Features
+
+* configure local Colbe service endpoints and use the configured API URL in OpenAPI documentation
+* apply Colbe branding to API metadata, account emails, and the development setup
+
+### Bug Fixes
+
+* detect production mode for HTTPS API hosts on custom domains
+
 ## [0.15.5](https://github.com/stoatchat/stoatchat/compare/v0.15.4...v0.15.5) (2026-09-11)
 
 

@@ -1,5 +1,5 @@
 {
-  description = "Development environment for stoatchat";
+  description = "Development environment for colbe";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
