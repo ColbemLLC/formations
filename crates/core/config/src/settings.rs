@@ -519,14 +519,16 @@ pub async fn config_no_cache() -> Settings {
         }
     }
 
-    // auto-detect production nodes
-    if config.hosts.api.contains("https")
-        && (config.hosts.api.contains("revolt.chat") || config.hosts.api.contains("stoat.chat"))
-    {
+    // HTTPS API hosts are production nodes, regardless of their domain.
+    if is_production_api_host(&config.hosts.api) {
         config.production = true;
     }
 
     config
+}
+
+fn is_production_api_host(api_url: &str) -> bool {
+    api_url.starts_with("https://")
 }
 
 #[cached(time = 30)]
@@ -560,7 +562,7 @@ pub async fn overwrite_config(f: impl FnOnce(&mut Settings)) {
 #[cfg(feature = "test")]
 #[cfg(test)]
 mod tests {
-    use super::init;
+    use super::{init, is_production_api_host};
 
     #[tokio::test]
     async fn it_works() {
@@ -609,5 +611,11 @@ mod tests {
                 .get("servers/<server>/mod"),
             Some(&(60, 10))
         );
+    }
+
+    #[test]
+    fn detects_production_for_custom_https_hosts() {
+        assert!(is_production_api_host("https://api.colbe.example"));
+        assert!(!is_production_api_host("http://localhost:14702"));
     }
 }

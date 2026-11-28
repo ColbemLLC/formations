@@ -4,18 +4,17 @@ sidebar_position: 1
 
 # Endpoints
 
-[![Run in Yaak](https://external.stoatusercontent.com/proxy?url=https://yaak.app/static/button.svg)](https://yaak.app/button/run?name=Stoat+API&url=https%3A%2F%2Fstoat.chat%2Fapi%2Fopenapi.json)
+The local development configuration connects the web client and backend directly:
 
-**We are moving stuff around currently following the rebrand, guidance will follow soon!**
+| Service | Local URL |
+| --- | --- |
+| Web client | `http://localhost:5173` |
+| API | `http://localhost:14702` |
+| Events | `ws://localhost:14703` |
+| Files | `http://localhost:14704` |
+| Proxy | `http://localhost:14705` |
+| GIF proxy | `http://localhost:14706` |
+| Voice | `ws://localhost:7880` |
 
-You can connect to the API on the following URLs:
-
-| URL                           |  Release   | Description                        |
-| ----------------------------- | :--------: | ---------------------------------- |
-| `https://api.stoat.chat`      | Production | Primary API endpoint               |
-
-You can connect to the events server on the following URLs:
-
-| URL                            |  Release   | Description                           |
-| ------------------------------ | :--------: | ------------------------------------- |
-| `wss://events.stoat.chat`      | Production | Primary events endpoint               |
+These are development addresses. For a deployed instance, configure the service
+URLs in `Revolt.toml` to match that instance.

@@ -63,9 +63,10 @@ The development environment uses these ports:
 | Redis                     |      6379      |
 | MinIO                     |     14009      |
 | Maildev                   | 14025<br>14080 |
-| Revolt Web App            |     14701      |
+| Colbe Web App             |      5173      |
 | RabbitMQ                  | 5672<br>15672  |
 | Grafana LGTM (OTLP)       | 13000<br>4318  |
+| LiveKit server            |      7880      |
 | `crates/delta`            |     14702      |
 | `crates/bonfire`          |     14703      |
 | `crates/services/autumn`  |     14704      |

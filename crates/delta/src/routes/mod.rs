@@ -23,11 +23,12 @@ mod mfa;
 
 pub fn mount(config: Settings, mut rocket: Rocket<Build>) -> Rocket<Build> {
     let settings = OpenApiSettings::default();
+    let api_url = config.hosts.api.clone();
 
     if config.features.webhooks_enabled {
         mount_endpoints_and_merged_docs! {
             rocket, "/".to_owned(), settings,
-            "/" => (vec![], custom_openapi_spec()),
+            "/" => (vec![], custom_openapi_spec(&api_url)),
             "" => openapi_get_routes_spec![root::root],
             "/users" => users::routes(),
             "/bots" => bots::routes(),
@@ -48,7 +49,7 @@ pub fn mount(config: Settings, mut rocket: Rocket<Build>) -> Rocket<Build> {
     } else {
         mount_endpoints_and_merged_docs! {
             rocket, "/".to_owned(), settings,
-            "/" => (vec![], custom_openapi_spec()),
+            "/" => (vec![], custom_openapi_spec(&api_url)),
             "" => openapi_get_routes_spec![root::root],
             "/users" => users::routes(),
             "/bots" => bots::routes(),
@@ -70,23 +71,15 @@ pub fn mount(config: Settings, mut rocket: Rocket<Build>) -> Rocket<Build> {
     rocket
 }
 
-fn custom_openapi_spec() -> OpenApi {
+fn custom_openapi_spec(api_url: &str) -> OpenApi {
     use revolt_rocket_okapi::revolt_okapi::openapi3::*;
 
     let mut extensions = schemars::Map::new();
     extensions.insert(
-        "x-logo".to_owned(),
-        json!({
-            "url": "https://stoat.chat/header.png",
-            "altText": "Stoat Header"
-        }),
-    );
-
-    extensions.insert(
         "x-tagGroups".to_owned(),
         json!([
           {
-            "name": "Stoat",
+            "name": "Colbe",
             "tags": [
               "Core"
             ]
@@ -167,19 +160,16 @@ fn custom_openapi_spec() -> OpenApi {
     OpenApi {
         openapi: OpenApi::default_version(),
         info: Info {
-            title: "Stoat API".to_owned(),
+            title: "Colbe API".to_owned(),
             description: Some("Open source user-first chat platform.".to_owned()),
-            terms_of_service: Some("https://stoat.chat/terms".to_owned()),
             contact: Some(Contact {
-                name: Some("Stoat".to_owned()),
-                url: Some("https://stoat.chat".to_owned()),
-                email: Some("contact@stoat.chat".to_owned()),
+                name: Some("Colbe".to_owned()),
                 ..Default::default()
             }),
             license: Some(License {
                 name: "AGPLv3".to_owned(),
                 url: Some(
-                    "https://github.com/stoatchat/stoatchat/blob/main/crates/delta/LICENSE"
+                    "https://github.com/ColbemLLC/formations/blob/main/crates/delta/LICENSE"
                         .to_owned(),
                 ),
                 ..Default::default()
@@ -187,21 +177,14 @@ fn custom_openapi_spec() -> OpenApi {
             version: env!("CARGO_PKG_VERSION").to_string(),
             ..Default::default()
         },
-        servers: vec![
-            Server {
-                url: "https://api.stoat.chat".to_owned(),
-                description: Some("Stoat Production".to_owned()),
-                ..Default::default()
-            },
-            Server {
-                url: "https://beta.stoat.chat/api".to_owned(),
-                description: Some("Stoat Beta".to_owned()),
-                ..Default::default()
-            },
-        ],
+        servers: vec![Server {
+            url: api_url.to_owned(),
+            description: Some("Configured API server".to_owned()),
+            ..Default::default()
+        }],
         external_docs: Some(ExternalDocs {
-            url: "https://developers.stoat.chat".to_owned(),
-            description: Some("Stoat Developer Documentation".to_owned()),
+            url: "https://developers.colbe.cc".to_owned(),
+            description: Some("Upstream developer documentation".to_owned()),
             ..Default::default()
         }),
         extensions,
@@ -209,19 +192,19 @@ fn custom_openapi_spec() -> OpenApi {
             Tag {
                 name: "Core".to_owned(),
                 description: Some(
-                    "Use in your applications to determine information about the Stoat node"
+                    "Use in your applications to determine information about this node"
                         .to_owned(),
                 ),
                 ..Default::default()
             },
             Tag {
                 name: "User Information".to_owned(),
-                description: Some("Query and fetch users on Stoat".to_owned()),
+                description: Some("Query and fetch users on this platform".to_owned()),
                 ..Default::default()
             },
             Tag {
                 name: "Direct Messaging".to_owned(),
-                description: Some("Direct message other users on Stoat".to_owned()),
+                description: Some("Direct message other users on this platform".to_owned()),
                 ..Default::default()
             },
             Tag {
@@ -238,7 +221,7 @@ fn custom_openapi_spec() -> OpenApi {
             },
             Tag {
                 name: "Channel Information".to_owned(),
-                description: Some("Query and fetch channels on Stoat".to_owned()),
+                description: Some("Query and fetch channels on this platform".to_owned()),
                 ..Default::default()
             },
             Tag {
@@ -268,7 +251,7 @@ fn custom_openapi_spec() -> OpenApi {
             },
             Tag {
                 name: "Server Information".to_owned(),
-                description: Some("Query and fetch servers on Stoat".to_owned()),
+                description: Some("Query and fetch servers on this platform".to_owned()),
                 ..Default::default()
             },
             Tag {
@@ -304,7 +287,7 @@ fn custom_openapi_spec() -> OpenApi {
             Tag {
                 name: "Onboarding".to_owned(),
                 description: Some(
-                    "After signing up to Stoat, users must pick a unique username".to_owned(),
+                    "After signing up, users must pick a unique username".to_owned(),
                 ),
                 ..Default::default()
             },
@@ -316,7 +299,7 @@ fn custom_openapi_spec() -> OpenApi {
             Tag {
                 name: "Web Push".to_owned(),
                 description: Some(
-                    "Subscribe to and receive Stoat push notifications while offline".to_owned(),
+                    "Subscribe to and receive push notifications while offline".to_owned(),
                 ),
                 ..Default::default()
             },
@@ -327,5 +310,19 @@ fn custom_openapi_spec() -> OpenApi {
             },
         ],
         ..Default::default()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::custom_openapi_spec;
+
+    #[test]
+    fn openapi_uses_configured_api_server() {
+        let spec = custom_openapi_spec("http://localhost:14702");
+
+        assert_eq!(spec.servers.len(), 1);
+        assert_eq!(spec.servers[0].url, "http://localhost:14702");
+        assert_eq!(spec.info.title, "Colbe API");
     }
 }
