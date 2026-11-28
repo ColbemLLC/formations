@@ -1,37 +1,42 @@
-<div align="center">
-<h1>
-  Stoat Backend
-  
-  [![Stars](https://img.shields.io/github/stars/stoatchat/stoatchat?style=flat-square&logoColor=white)](https://github.com/stoatchat/stoatchat/stargazers)
-  [![Forks](https://img.shields.io/github/forks/stoatchat/stoatchat?style=flat-square&logoColor=white)](https://github.com/stoatchat/stoatchat/network/members)
-  [![Pull Requests](https://img.shields.io/github/issues-pr/stoatchat/stoatchat?style=flat-square&logoColor=white)](https://github.com/stoatchat/stoatchat/pulls)
-  [![Issues](https://img.shields.io/github/issues/stoatchat/stoatchat?style=flat-square&logoColor=white)](https://github.com/stoatchat/stoatchat/issues)
-  [![Contributors](https://img.shields.io/github/contributors/stoatchat/stoatchat?style=flat-square&logoColor=white)](https://github.com/stoatchat/stoatchat/graphs/contributors)
-  [![License](https://img.shields.io/github/license/stoatchat/stoatchat?style=flat-square&logoColor=white)](https://github.com/stoatchat/stoatchat/blob/main/LICENSE)
-</h1>
-The services and libraries that power the Stoat service.<br/>
-<br/>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ColbemLLC/.github/main/profile/banner-dark.png" alt="Colbe" width="100%" />
+</p>
 
-| Crate              | Path                                               | Description                         |                                                                                                                                                                                                                                                                                                           |
-| ------------------ | -------------------------------------------------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `core/config`      | [crates/core/config](crates/core/config)           | Core: Configuration                 | ![Crates.io Version](https://img.shields.io/crates/v/revolt-config) ![Crates.io Version](https://img.shields.io/crates/msrv/revolt-config) ![Crates.io Version](https://img.shields.io/crates/size/revolt-config) ![Crates.io License](https://img.shields.io/crates/l/revolt-config)                     |
-| `core/database`    | [crates/core/database](crates/core/database)       | Core: Database Implementation       | ![Crates.io Version](https://img.shields.io/crates/v/revolt-database) ![Crates.io Version](https://img.shields.io/crates/msrv/revolt-database) ![Crates.io Version](https://img.shields.io/crates/size/revolt-database) ![Crates.io License](https://img.shields.io/crates/l/revolt-database)             |
-| `core/files`       | [crates/core/files](crates/core/files)             | Core: S3 and encryption subroutines | ![Crates.io Version](https://img.shields.io/crates/v/revolt-files) ![Crates.io Version](https://img.shields.io/crates/msrv/revolt-files) ![Crates.io Version](https://img.shields.io/crates/size/revolt-files) ![Crates.io License](https://img.shields.io/crates/l/revolt-files)                         |
-| `core/models`      | [crates/core/models](crates/core/models)           | Core: API Models                    | ![Crates.io Version](https://img.shields.io/crates/v/revolt-models) ![Crates.io Version](https://img.shields.io/crates/msrv/revolt-models) ![Crates.io Version](https://img.shields.io/crates/size/revolt-models) ![Crates.io License](https://img.shields.io/crates/l/revolt-models)                     |
-| `core/permissions` | [crates/core/permissions](crates/core/permissions) | Core: Permission Logic              | ![Crates.io Version](https://img.shields.io/crates/v/revolt-permissions) ![Crates.io Version](https://img.shields.io/crates/msrv/revolt-permissions) ![Crates.io Version](https://img.shields.io/crates/size/revolt-permissions) ![Crates.io License](https://img.shields.io/crates/l/revolt-permissions) |
-| `core/presence`    | [crates/core/presence](crates/core/presence)       | Core: User Presence                 | ![Crates.io Version](https://img.shields.io/crates/v/revolt-presence) ![Crates.io Version](https://img.shields.io/crates/msrv/revolt-presence) ![Crates.io Version](https://img.shields.io/crates/size/revolt-presence) ![Crates.io License](https://img.shields.io/crates/l/revolt-presence)             |
-| `core/result`      | [crates/core/result](crates/core/result)           | Core: Result and Error types        | ![Crates.io Version](https://img.shields.io/crates/v/revolt-result) ![Crates.io Version](https://img.shields.io/crates/msrv/revolt-result) ![Crates.io Version](https://img.shields.io/crates/size/revolt-result) ![Crates.io License](https://img.shields.io/crates/l/revolt-result)                     |
-| `core/coalesced`   | [crates/core/coalesced](crates/core/coalesced)     | Core: Coalescion service            | ![Crates.io Version](https://img.shields.io/crates/v/revolt-coalesced) ![Crates.io Version](https://img.shields.io/crates/msrv/revolt-coalesced) ![Crates.io Version](https://img.shields.io/crates/size/revolt-coalesced) ![Crates.io License](https://img.shields.io/crates/l/revolt-coalesced)         |
-| `delta`            | [crates/delta](crates/delta)                       | REST API server                     | ![License](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue)                                                                                                                                                                                                                                |
-| `bonfire`          | [crates/bonfire](crates/bonfire)                   | WebSocket events server             | ![License](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue)                                                                                                                                                                                                                                |
-| `services/january` | [crates/services/january](crates/services/january) | Proxy server                        | ![License](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue)                                                                                                                                                                                                                                |
-| `services/gifbox`  | [crates/services/gifbox](crates/services/gifbox)   | Tenor proxy server                  | ![License](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue)                                                                                                                                                                                                                                |
-| `services/autumn`  | [crates/services/autumn](crates/services/autumn)   | File server                         | ![License](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue)                                                                                                                                                                                                                                |
-| `daemons/crond`    | [crates/daemons/crond](crates/daemons/crond)       | Timed data clean up daemon server   | ![License](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue)                                                                                                                                                                                                                                |
-| `daemons/pushd`    | [crates/daemons/pushd](crates/daemons/pushd)       | Push notification daemon server     | ![License](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue)                                                                                                                                                                                                                                |
+<p align="center">
+  <a href="https://github.com/ColbemLLC/stoatchat/stargazers"><img src="https://img.shields.io/github/stars/ColbemLLC/stoatchat?style=flat-square" alt="Stars" /></a>
+  <a href="https://github.com/ColbemLLC/stoatchat/network/members"><img src="https://img.shields.io/github/forks/ColbemLLC/stoatchat?style=flat-square" alt="Forks" /></a>
+  <a href="https://github.com/ColbemLLC/stoatchat/pulls"><img src="https://img.shields.io/github/issues-pr/ColbemLLC/stoatchat?style=flat-square" alt="Pull Requests" /></a>
+  <a href="https://github.com/ColbemLLC/stoatchat/issues"><img src="https://img.shields.io/github/issues/ColbemLLC/stoatchat?style=flat-square" alt="Issues" /></a>
+  <a href="https://github.com/ColbemLLC/stoatchat/blob/main/LICENSE"><img src="https://img.shields.io/github/license/ColbemLLC/stoatchat?style=flat-square" alt="License" /></a>
+</p>
 
-</div>
-<br/>
+<p align="center">
+  <a href="https://colbe.cc">Website</a> ·
+  <a href="https://status.colbe.cc">Status</a> ·
+  <a href="https://github.com/ColbemLLC/formations/issues">Issues</a>
+</p>
+
+## Colbem Backend
+
+The services and libraries that power Colbe, a fork of [stoatchat/stoatchat](https://github.com/stoatchat/stoatchat).
+
+| Crate              | Path                                               | Description                         |
+| ------------------ | -------------------------------------------------- | ----------------------------------- |
+| `core/config`      | [crates/core/config](crates/core/config)           | Core: Configuration                 |
+| `core/database`    | [crates/core/database](crates/core/database)       | Core: Database Implementation       |
+| `core/files`       | [crates/core/files](crates/core/files)             | Core: S3 and encryption subroutines |
+| `core/models`      | [crates/core/models](crates/core/models)           | Core: API Models                    |
+| `core/permissions` | [crates/core/permissions](crates/core/permissions) | Core: Permission Logic              |
+| `core/presence`    | [crates/core/presence](crates/core/presence)       | Core: User Presence                 |
+| `core/result`      | [crates/core/result](crates/core/result)           | Core: Result and Error types        |
+| `core/coalesced`   | [crates/core/coalesced](crates/core/coalesced)     | Core: Coalescion service            |
+| `delta`            | [crates/delta](crates/delta)                       | REST API server                     |
+| `bonfire`          | [crates/bonfire](crates/bonfire)                   | WebSocket events server             |
+| `services/january` | [crates/services/january](crates/services/january) | Proxy server                        |
+| `services/gifbox`  | [crates/services/gifbox](crates/services/gifbox)   | Tenor proxy server                  |
+| `services/autumn`  | [crates/services/autumn](crates/services/autumn)   | File server                         |
+| `daemons/crond`    | [crates/daemons/crond](crates/daemons/crond)       | Timed data clean up daemon server   |
+| `daemons/pushd`    | [crates/daemons/pushd](crates/daemons/pushd)       | Push notification daemon server     |
 
 ## Minimum Supported Rust Version
 
@@ -39,9 +44,9 @@ Rust 1.86.0 or higher.
 
 ## Development Guide
 
-Before contributing, make yourself familiar with [our contribution guidelines](https://developers.stoat.chat/developing/contrib/) and the [technical documentation for this project](https://developers.stoat.chat/).
+See the upstream [technical documentation](https://developers.stoat.chat/) for background.
 
-Before getting started, you'll want to install:
+Install:
 
 - mise
 - Docker
@@ -50,7 +55,7 @@ Before getting started, you'll want to install:
 
 > **Flake** is available for Nix users! Run `nix develop` to enter the dev shell.
 
-As a heads-up, the development environment uses the following ports:
+The development environment uses these ports:
 
 | Service                   |      Port      |
 | ------------------------- | :------------: |
@@ -67,26 +72,24 @@ As a heads-up, the development environment uses the following ports:
 | `crates/services/january` |     14705      |
 | `crates/services/gifbox`  |     14706      |
 
-Now you can clone and build the project:
+Clone and build:
 
 ```bash
-git clone https://github.com/stoatchat/stoatchat stoat-backend
-cd stoat-backend
+git clone https://github.com/ColbemLLC/stoatchat colbem-backend
+cd colbem-backend
 mise install
 mise build
 ```
 
 > [!TIP]
-> You can override `BUILDER` in your `.env` file to run cargo with mold if you installed it:
+> Override `BUILDER` in your `.env` to build with mold:
 >
 > ```bash
 > # .env
 > BUILDER = "mold --run cargo"
 > ```
 
-A default configuration `Revolt.toml` is present in this project that is suited for development.
-
-If you'd like to change anything, create a `Revolt.overrides.toml` file and specify relevant variables.
+A default `Revolt.toml` suited for development is included. To change anything, create a `Revolt.overrides.toml` and set the variables you need.
 
 > [!TIP]
 > Use Sentry to catch unexpected service errors:
@@ -101,7 +104,7 @@ If you'd like to change anything, create a `Revolt.overrides.toml` file and spec
 > ```
 
 > [!TIP]
-> If you have port conflicts on common services, you can try the following:
+> If you have port conflicts on common services:
 >
 > ```yaml
 > # compose.override.yml
@@ -125,7 +128,7 @@ If you'd like to change anything, create a `Revolt.overrides.toml` file and spec
 >       - "14318:4318"
 > ```
 >
-> With the corresponding Revolt configuration:
+> With the matching configuration:
 >
 > ```toml
 > #     Revolt.overrides.toml
@@ -141,7 +144,7 @@ If you'd like to change anything, create a `Revolt.overrides.toml` file and spec
 > And the OTLP endpoint:
 >
 > ```bash
-> #.env
+> # .env
 > OTEL_EXPORTER_OTLP_ENDPOINT = "http://localhost:14318"
 > ```
 
@@ -153,26 +156,21 @@ cp livekit.example.yml livekit.yml
 mise start
 ```
 
-You can start a web client by doing the following in another terminal:
+Start a web client in another terminal:
 
 ```bash
-# if you do not have yarn yet and have a modern Node.js:
-corepack enable
-
-# clone the web client and run it:
-git clone --recursive https://github.com/stoatchat/for-web stoat-web
-cd stoat-web
-# refer to stoat-web/README.md for startup, creating an account and loging in
+git clone --recursive https://github.com/ColbemLLC/for-web colbem-web
+cd colbem-web
+# see colbem-web/README.md for startup, creating an account and logging in
 ```
 
-When signing up, go to http://localhost:14080 to find confirmation/password reset emails.
+When signing up, open http://localhost:14080 for confirmation and password reset emails.
 
-To stop all services, hit (CTRL + c) in the terminal you ran `mise start` and run `mise docker:stop`
-
+To stop all services, press Ctrl+C in the terminal running `mise start`, then run `mise docker:stop`.
 
 ## Environment Variables
 
-This list is non-exhaustive right now.
+This list is non-exhaustive.
 
 | Variable                              | Default                 | Purpose                                                               |
 | ------------------------------------- | ----------------------- | --------------------------------------------------------------------- |
@@ -182,48 +180,28 @@ This list is non-exhaustive right now.
 | `OTEL_EXPORTER_OTLP_METRICS_ENDPOINT` |                         | OTLP/HTTP endpoint for metrics                                        |
 | `OTEL_EXPORTER_OTLP_ENDPOINT`         | `http://localhost:4318` | Base URL for a single collector; appends `/v1/{logs,traces,metrics}`  |
 | `OTEL_RESOURCE_ATTRIBUTES`            |                         | Extra resource attributes, e.g. `deployment.environment.name=staging` |
-| `OTEL_TRACES_SAMPLER`                 | `parentbased_always_on` | Trace sampler, e.g. `parentbased_traceidratio`                       |
+| `OTEL_TRACES_SAMPLER`                 | `parentbased_always_on` | Trace sampler, e.g. `parentbased_traceidratio`                        |
 | `OTEL_TRACES_SAMPLER_ARG`             | `1.0`                   | Sampling ratio, e.g. `0.1`                                            |
 
 ## Deployment Guide
 
-### Cutting new crate releases
-
-Begin by bumping crate versions:
-
-```bash
-just patch # 0.0.X
-just minor # 0.X.0
-just major # X.0.0
-```
-
-Then commit the changes to package files.
-
-Proceed to publish all the new crates:
-
-```bash
-just publish
-```
-
-### Cutting new binary releases
-
-Tag and push a new release by running:
+Tag and push a new release:
 
 ```bash
 just release
 ```
 
-If you have bumped the crate versions, proceed to [GitHub releases](https://github.com/stoatchat/stoatchat/releases/new) to create a changelog.
+Then create a changelog on [GitHub releases](https://github.com/ColbemLLC/stoatchat/releases/new).
 
 ## Testing
 
-First, start the required services:
+Start the required services:
 
 ```sh
 docker compose up -d
 ```
 
-Now run tests for whichever database:
+Then run the tests for each database:
 
 ```sh
 TEST_DB=REFERENCE cargo nextest run
@@ -232,6 +210,4 @@ TEST_DB=MONGODB cargo nextest run
 
 ## License
 
-The Stoat backend is generally licensed under the [GNU Affero General Public License v3.0](https://github.com/stoatchat/stoatchat/blob/main/LICENSE).
-
-**Individual crates may supply their own licenses!**
+Licensed under the [GNU Affero General Public License v3.0](https://github.com/ColbemLLC/stoatchat/blob/main/LICENSE). Individual crates may supply their own licenses.
